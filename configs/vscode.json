@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "hookkeep": {
+      "type": "http",
+      "url": "https://mcp.hookkeep.com/mcp"
+    }
+  }
+}
