@@ -36,6 +36,28 @@ Nothing to install. Endpoint addresses (`https://in.hookkeep.com/<token>`) are p
 
 Captured payloads often contain credentials, so tool results redact `Authorization`, cookie and common secret headers unless you ask to reveal them. Bodies and headers are encrypted at rest. Replay goes only to public addresses, leaves credential headers out unless you ask, and is capped at 30 an hour.
 
+## Tool reference
+
+Transport: Streamable HTTP at `https://mcp.hookkeep.com/mcp`. Auth: OAuth 2.1 with PKCE and dynamic client registration; each tool needs the scope shown, and the user picks scopes on the consent screen. Every tool carries MCP annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
+
+| Tool | Class | Scope | Side effects |
+| --- | --- | --- | --- |
+| `get_account_status` | Read | `account:read` | None. |
+| `list_endpoints` | Read | `endpoints:read` | None. |
+| `list_requests` | Read | `requests:read` | None. |
+| `get_request` | Read | `requests:read` | None. Credential headers are redacted unless the user asks to reveal them. |
+| `search_payloads` | Read | `requests:read` | None. |
+| `compare_requests` | Read | `requests:read` | None. |
+| `export_requests` | Read | `requests:read` | None. Returns newline-delimited JSON. |
+| `create_endpoint` | Write | `endpoints:write` | Creates a new permanent endpoint (counts toward the 5-endpoint limit). |
+| `send_test_request` | Write | `requests:replay` | Sends one test request to one of the account's own endpoints; it is captured like any other request. |
+| `delete_endpoint` | Sensitive write | `endpoints:write` | Deletes the endpoint and every request it captured. Irreversible. |
+| `replay_request` | Sensitive write | `requests:replay` | Sends a stored request to a public URL the user names; the receiving server may act on it, and it cannot be taken back. Credential headers are left out unless the user explicitly asks to forward them. Private, loopback and HookKeep's own addresses are refused. |
+
+Errors: a tool that cannot run returns a result with `isError: true` and a plain message (unknown endpoint or request, limit reached, account not set up). An expired or revoked sign-in returns HTTP 401 with a `WWW-Authenticate` header, so the client signs in again.
+
+Rate limits: 30 replays an hour per account; 50,000 captured requests a month, 1 MB per request body and 2 GB stored. A request over a limit is rejected with a clear status and counted, never silently dropped.
+
 ## Connect
 
 1. Create an account at https://hookkeep.com.
