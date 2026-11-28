@@ -4,6 +4,8 @@
 
 [![HookKeep MCP connector](https://glama.ai/mcp/connectors/com.hookkeep/hookkeep/badges/score.svg)](https://glama.ai/mcp/connectors/com.hookkeep/hookkeep) [![mcptry](https://mcptry.com/badge/com.hookkeep/hookkeep)](https://mcptry.com/servers/com.hookkeep/hookkeep)
 
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_HookKeep-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=hookkeep&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//mcp.hookkeep.com/mcp%22%7D) [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=hookkeep&config=eyJ1cmwiOiJodHRwczovL21jcC5ob29ra2VlcC5jb20vbWNwIn0%3D)
+
 **HookKeep is a hosted MCP server and private webhook inbox.** Point Stripe, GitHub or any sender at a permanent endpoint, then ask your assistant what arrived: list and search captured requests, open one in full, compare two, replay one to a URL you name, or export the log. History is kept for 60 days, so you can debug last week's webhook, not only the one you are watching.
 
 Nothing to install. Endpoint addresses (`https://in.hookkeep.com/<token>`) are permanent, so you paste them into a provider once.
