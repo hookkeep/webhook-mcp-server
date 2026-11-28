@@ -4,7 +4,7 @@
 
 [![HookKeep MCP connector](https://glama.ai/mcp/connectors/com.hookkeep/hookkeep/badges/score.svg)](https://glama.ai/mcp/connectors/com.hookkeep/hookkeep) [![mcptry](https://mcptry.com/badge/com.hookkeep/hookkeep)](https://mcptry.com/servers/com.hookkeep/hookkeep)
 
-[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_HookKeep-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=hookkeep&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//mcp.hookkeep.com/mcp%22%7D) [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=hookkeep&config=eyJ1cmwiOiJodHRwczovL21jcC5ob29ra2VlcC5jb20vbWNwIn0%3D)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_HookKeep-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=hookkeep&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//mcp.hookkeep.com/mcp%22%7D) [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=hookkeep&config=eyJ1cmwiOiJodHRwczovL21jcC5ob29ra2VlcC5jb20vbWNwIn0%3D) [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=hookkeep&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.hookkeep.com%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
 
 **HookKeep is a hosted MCP server and private webhook inbox.** Point Stripe, GitHub or any sender at a permanent endpoint, then ask your assistant what arrived: list and search captured requests, open one in full, compare two, replay one to a URL you name, or export the log. History is kept for 60 days, so you can debug last week's webhook, not only the one you are watching.
 
@@ -131,3 +131,5 @@ Any client that supports remote Streamable HTTP servers with OAuth works. [`exam
 hello@hookkeep.com · https://hookkeep.com/support
 
 HookKeep is operated by Lalian Limited.
+
+Privacy policy: https://hookkeep.com/privacy
