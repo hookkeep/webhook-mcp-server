@@ -2,6 +2,8 @@
 
 <img src="logo.png" alt="HookKeep" width="96" align="right">
 
+[![HookKeep MCP connector](https://glama.ai/mcp/connectors/com.hookkeep/hookkeep/badges/score.svg)](https://glama.ai/mcp/connectors/com.hookkeep/hookkeep) [![mcptry](https://mcptry.com/badge/com.hookkeep/hookkeep)](https://mcptry.com/servers/com.hookkeep/hookkeep)
+
 **HookKeep is a hosted MCP server and private webhook inbox.** Point Stripe, GitHub or any sender at a permanent endpoint, then ask your assistant what arrived: list and search captured requests, open one in full, compare two, replay one to a URL you name, or export the log. History is kept for 60 days, so you can debug last week's webhook, not only the one you are watching.
 
 Nothing to install. Endpoint addresses (`https://in.hookkeep.com/<token>`) are permanent, so you paste them into a provider once.
