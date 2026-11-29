@@ -1,6 +1,7 @@
 {
   "name": "hookkeep",
-  "version": "0.1.0",
+  "displayName": "HookKeep",
+  "version": "0.1.1",
   "description": "Private webhook inbox for Claude Code. Permanent endpoints capture every request from Stripe, GitHub or any sender; Claude lists, searches, compares and replays them with 60-day history.",
   "author": {
     "name": "HookKeep",
@@ -18,5 +19,7 @@
     "mcp",
     "replay"
   ],
-  "privacyPolicyUrl": "https://hookkeep.com/privacy"
+  "privacyPolicyUrl": "https://hookkeep.com/privacy",
+  "supportUrl": "https://hookkeep.com/support",
+  "termsOfServiceUrl": "https://hookkeep.com/terms"
 }
