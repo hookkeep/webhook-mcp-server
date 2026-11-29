@@ -14,7 +14,7 @@ Nothing to install. Endpoint addresses (`https://in.hookkeep.com/<token>`) are p
 - **Website:** https://hookkeep.com
 - **Docs:** https://hookkeep.com/docs
 - **Try it without an account:** the home page gives you a temporary endpoint for one hour: https://hookkeep.com
-- **Pricing:** $9 a month for five permanent endpoints. 7-day free trial, card required: your card is charged $9 when the trial ends, then every month, unless you cancel first. Cancel anytime from Billing in your account. https://hookkeep.com/pricing
+- **Pricing:** $9 a month for five permanent endpoints. 7-day free trial, card required: your card is charged $9 when the trial ends, then every month, unless you cancel first. Cancel anytime from Billing in your account. Or start free, with no card: 1 endpoint, 1,000 captured requests a month and 7-day history, without replay. https://hookkeep.com/pricing
 
 > The server runs at the URL above, so this repository has no server code to build. It holds client configs and a small script that walks the server's OAuth discovery.
 
@@ -78,7 +78,24 @@ Open Customize → Connectors → **+ Add** → **Add custom connector**, name i
 
 OpenAI decides which plans may add custom MCP servers, and a workspace admin may need to allow it.
 
-### Claude Code
+### Claude Code plugin
+
+The plugin adds the HookKeep server plus two skills, `capture-webhooks` (set up an endpoint and paste it into Stripe or GitHub) and `debug-webhooks` (find, compare and replay a delivery that went wrong). In Claude Code:
+
+```
+/plugin install hookkeep --marketplace hookkeep/webhook-mcp-server
+```
+
+On older Claude Code versions, add the marketplace first:
+
+```
+/plugin marketplace add hookkeep/webhook-mcp-server
+/plugin install hookkeep@hookkeep
+```
+
+Then run `/mcp`, choose **hookkeep** and sign in. The plugin lives in [`plugin/`](plugin/).
+
+### Claude Code, server only
 
 ```sh
 claude mcp add --transport http hookkeep https://mcp.hookkeep.com/mcp
@@ -124,6 +141,7 @@ Any client that supports remote Streamable HTTP servers with OAuth works. [`exam
 - Five permanent endpoints, 50,000 captured requests a month, 1 MB per request body and 2 GB stored.
 - A request over a limit is refused with a clear status and counted on your dashboard, never silently dropped.
 - Requests are kept for 60 days, or until you delete the endpoint.
+- Free accounts: 1 endpoint, 1,000 captured requests a month, 100 MB stored and 7-day history, without replay.
 - Not included: request transformation, forwarding rules, custom domains, team seats and a local tunnel CLI.
 
 ## Support

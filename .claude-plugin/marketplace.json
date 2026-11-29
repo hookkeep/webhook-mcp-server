@@ -1,0 +1,27 @@
+{
+  "name": "hookkeep",
+  "owner": {
+    "name": "HookKeep",
+    "email": "hello@hookkeep.com"
+  },
+  "metadata": {
+    "description": "HookKeep for Claude Code: capture, search, compare and replay webhooks from Stripe, GitHub or any sender."
+  },
+  "plugins": [
+    {
+      "name": "hookkeep",
+      "source": "./plugin",
+      "description": "Private webhook inbox for Claude Code. Permanent endpoints capture every request from Stripe, GitHub or any sender; Claude lists, searches, compares and replays them with 60-day history.",
+      "version": "0.1.0",
+      "author": {
+        "name": "HookKeep",
+        "email": "hello@hookkeep.com"
+      },
+      "homepage": "https://hookkeep.com",
+      "repository": "https://github.com/hookkeep/webhook-mcp-server",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["webhooks", "stripe", "github", "debugging", "mcp", "replay"]
+    }
+  ]
+}
