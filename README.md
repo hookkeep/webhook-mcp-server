@@ -103,6 +103,15 @@ claude mcp add --transport http hookkeep https://mcp.hookkeep.com/mcp
 
 Then run `/mcp` in Claude Code and choose **hookkeep** to sign in. The same command is in [`configs/claude-code.sh`](configs/claude-code.sh).
 
+### Terminal
+
+The [HookKeep CLI](https://github.com/hookkeep/cli) needs Node.js 18 or later and signs in through your browser:
+
+```sh
+npx hookkeep login
+npx hookkeep tail
+```
+
 ### Cursor
 
 Add [`configs/cursor.json`](configs/cursor.json) to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
