@@ -21,6 +21,6 @@ Only to HookKeep, through the MCP tools you approve: tool calls go to `mcp.hookk
 Then run `/mcp`, choose **hookkeep** and sign in.
 
 - Docs: https://hookkeep.com/docs
-- Pricing: https://hookkeep.com/pricing (start free with no card: 1 endpoint, 1,000 captured requests a month, 7-day history, no replay; or $9 a month after a 7-day free trial that needs a card)
+- Pricing: https://hookkeep.com/pricing (start free with no card: 1 endpoint, 1,000 captured requests a month, 7-day history, no replay; or $29 a month after a 7-day free trial that needs a card)
 - Privacy: https://hookkeep.com/privacy
 - Support: hello@hookkeep.com

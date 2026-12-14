@@ -12,7 +12,7 @@
       "name": "hookkeep",
       "source": "./plugin",
       "description": "Private webhook inbox for Claude Code. Permanent endpoints capture every request from Stripe, GitHub or any sender; Claude lists, searches, compares and replays them with 60-day history.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": {
         "name": "HookKeep",
         "email": "hello@hookkeep.com"
