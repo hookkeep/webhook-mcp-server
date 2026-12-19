@@ -5,14 +5,14 @@
     "email": "hello@hookkeep.com"
   },
   "metadata": {
-    "description": "HookKeep for Claude Code: capture, search, compare and replay webhooks from Stripe, GitHub or any sender."
+    "description": "Compare Stripe renewals and debug captured webhooks from Stripe, GitHub or Shopify in Claude Code."
   },
   "plugins": [
     {
       "name": "hookkeep",
       "source": "./plugin",
-      "description": "Private webhook inbox for Claude Code. Permanent endpoints capture every request from Stripe, GitHub or any sender; Claude lists, searches, compares and replays them with 60-day history.",
-      "version": "0.1.2",
+      "description": "Compare Stripe Billing webhooks across renewals. Search by invoice ID and see what changed field by field. Keep seven days of history free or 60 days and hosted replay on the paid plan.",
+      "version": "0.1.3",
       "author": {
         "name": "HookKeep",
         "email": "hello@hookkeep.com"
@@ -24,7 +24,9 @@
       "keywords": [
         "webhooks",
         "stripe",
-        "github",
+        "stripe-billing",
+        "webhook-logs",
+        "webhook-testing",
         "debugging",
         "mcp",
         "replay"
