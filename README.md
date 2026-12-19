@@ -6,15 +6,15 @@
 
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_HookKeep-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=hookkeep&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//mcp.hookkeep.com/mcp%22%7D) [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=hookkeep&config=eyJ1cmwiOiJodHRwczovL21jcC5ob29ra2VlcC5jb20vbWNwIn0%3D) [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=hookkeep&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.hookkeep.com%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
 
-**HookKeep is a hosted MCP server and private webhook inbox.** Point Stripe, GitHub or any sender at a permanent endpoint, then ask your assistant what arrived: list and search captured requests, open one in full, compare two, replay one to a URL you name, or export the log. History is kept for 60 days, so you can debug last week's webhook, not only the one you are watching.
+**HookKeep is a hosted MCP server and private webhook inbox.** Point Stripe, GitHub or any sender at a permanent endpoint, then ask your assistant what arrived: list and search captured requests, open a request, compare two, replay one to a URL you name, or export the log. Search up to seven days of free captures or 60 days of paid captures. HookKeep stores deliveries sent to your endpoint after setup.
 
 Nothing to install. Endpoint addresses (`https://in.hookkeep.com/<token>`) are permanent, so you paste them into a provider once.
 
 - **Server URL:** `https://mcp.hookkeep.com/mcp` (Streamable HTTP, OAuth 2.1 sign-in)
 - **Website:** https://hookkeep.com
 - **Docs:** https://hookkeep.com/docs
-- **Try it without an account:** the home page gives you a temporary endpoint for one hour: https://hookkeep.com
-- **Pricing:** $9 a month for five permanent endpoints. 7-day free trial, card required: your card is charged $9 when the trial ends, then every month, unless you cancel first. Cancel anytime from Billing in your account. Or start free, with no card: 1 endpoint, 1,000 captured requests a month and 7-day history, without replay. https://hookkeep.com/pricing
+- [Try the one-hour webhook tester without an account](https://hookkeep.com/test).
+- **Pricing.** Start free without a card for 1 permanent endpoint, 1,000 captures a month and 7 days of history. The paid plan is $29 a month for 5 endpoints, 50,000 captures a month, 2 GB stored, 60 days of history and hosted replay. There is no trial. You’re charged when you subscribe and monthly until you cancel from Billing. Local replay with the CLI works with free captures too. [See pricing](https://hookkeep.com/pricing).
 
 > The server runs at the URL above, so this repository has no server code to build. It holds client configs and a small script that walks the server's OAuth discovery.
 
@@ -25,7 +25,7 @@ Nothing to install. Endpoint addresses (`https://in.hookkeep.com/<token>`) are p
 | `create_endpoint` | A permanent endpoint that accepts any HTTP method | "Create a HookKeep endpoint called stripe-test and give me its URL." |
 | `list_endpoints` | Endpoints with URLs, request counts and the latest request | "Which endpoints do I have?" |
 | `list_requests` | Captured requests, newest first, filtered by endpoint, time, method, signature status and text | "Show the last 5 POST requests to stripe-test." |
-| `get_request` | One request in full: method, path, query, headers, body and replays | "Show me the newest github-deploys request in full." |
+| `get_request` | Method, path, query, headers, body preview and replays. Increase `maxBodyBytes` for a longer preview | "Show me the newest github-deploys request in full." |
 | `search_payloads` | Requests whose path, query, headers or body contain every word | "Find the invoice.payment_failed events from last week." |
 | `compare_requests` | Field-by-field differences between two requests | "Compare the failed and the successful payment webhook and tell me what changed." |
 | `replay_request` | Send a stored request again to a public URL you name | "Replay that request to https://staging.example.com/webhooks." |
@@ -49,14 +49,14 @@ Transport: Streamable HTTP at `https://mcp.hookkeep.com/mcp`. Auth: OAuth 2.1 wi
 | `search_payloads` | Read | `requests:read` | None. |
 | `compare_requests` | Read | `requests:read` | None. |
 | `export_requests` | Read | `requests:read` | None. Returns newline-delimited JSON. |
-| `create_endpoint` | Write | `endpoints:write` | Creates a new permanent endpoint (counts toward the 5-endpoint limit). |
+| `create_endpoint` | Write | `endpoints:write` | Creates a new permanent endpoint (one endpoint free, five on the paid plan). |
 | `send_test_request` | Write | `requests:replay` | Sends one test request to one of the account's own endpoints; it is captured like any other request. |
 | `delete_endpoint` | Sensitive write | `endpoints:write` | Deletes the endpoint and every request it captured. Irreversible. |
 | `replay_request` | Sensitive write | `requests:replay` | Sends a stored request to a public URL the user names; the receiving server may act on it, and it cannot be taken back. Credential headers are left out unless the user explicitly asks to forward them. Private, loopback and HookKeep's own addresses are refused. |
 
 Errors: a tool that cannot run returns a result with `isError: true` and a plain message (unknown endpoint or request, limit reached, account not set up). An expired or revoked sign-in returns HTTP 401 with a `WWW-Authenticate` header, so the client signs in again.
 
-Rate limits: 30 replays an hour per account; 50,000 captured requests a month, 1 MB per request body and 2 GB stored. A request over a limit is rejected with a clear status and counted, never silently dropped.
+The paid plan allows 30 hosted replays an hour per account, 50,000 captured requests a month, 1 MB per request body and 2 GB stored. A request over a limit is rejected with a clear status and counted, never silently dropped.
 
 ## Connect
 
@@ -147,16 +147,14 @@ Any client that supports remote Streamable HTTP servers with OAuth works. [`exam
 
 ## Limits
 
-- Five permanent endpoints, 50,000 captured requests a month, 1 MB per request body and 2 GB stored.
+- The paid plan includes five permanent endpoints, 50,000 captured requests a month, 1 MB per request body and 2 GB stored.
 - A request over a limit is refused with a clear status and counted on your dashboard, never silently dropped.
-- Requests are kept for 60 days, or until you delete the endpoint.
-- Free accounts: 1 endpoint, 1,000 captured requests a month, 100 MB stored and 7-day history, without replay.
+- Paid captures expire after 60 days. Upgrading leaves existing free captures on their seven-day schedule. Deleting an endpoint erases its history.
+- Free accounts: 1 endpoint, 1,000 captured requests a month, 100 MB stored and 7-day history. Local CLI replay is available. Hosted replay requires paid access.
 - Not included: request transformation, forwarding rules, custom domains, team seats and a local tunnel CLI.
 
 ## Support
 
 hello@hookkeep.com · https://hookkeep.com/support
-
-HookKeep is operated by Lalian Limited.
 
 Privacy policy: https://hookkeep.com/privacy

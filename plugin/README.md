@@ -21,6 +21,6 @@ Only to HookKeep, through the MCP tools you approve: tool calls go to `mcp.hookk
 Then run `/mcp`, choose **hookkeep** and sign in.
 
 - Docs: https://hookkeep.com/docs
-- Pricing: https://hookkeep.com/pricing (start free with no card: 1 endpoint, 1,000 captured requests a month, 7-day history, no replay; or $29 a month after a 7-day free trial that needs a card)
+- **Pricing.** Start free without a card for 1 permanent endpoint, 1,000 captures a month and 7 days of history. The paid plan is $29 a month for 5 endpoints, 50,000 captures a month, 2 GB stored, 60 days of history and hosted replay. There is no trial. You’re charged when you subscribe and monthly until you cancel from Billing. Local replay with the CLI works with free captures too. [See pricing](https://hookkeep.com/pricing).
 - Privacy: https://hookkeep.com/privacy
 - Support: hello@hookkeep.com
