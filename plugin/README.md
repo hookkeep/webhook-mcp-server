@@ -1,26 +1,27 @@
-# HookKeep plugin for Claude Code
+# Compare Stripe renewals in Claude Code
 
-HookKeep is a private webhook inbox. Point Stripe, GitHub or any other sender at a permanent endpoint (`https://in.hookkeep.com/<token>`), and Claude can list, search, compare and replay what arrived, with history kept for 60 days on the paid plan and 7 days on the free one.
+A customer paid for a renewal but lost access. Compare the webhook for that invoice with the one from the last successful renewal. Use the invoice IDs to check when your application updated access.
 
-## What this plugin contains
+## Before the next renewal
 
-- **MCP server:** the hosted HookKeep server at `https://mcp.hookkeep.com/mcp` (Streamable HTTP). You sign in with OAuth in your browser the first time; Claude never receives a password or key. The plugin runs no local code.
-- **Skill `capture-webhooks`:** creates an endpoint, tells you where to paste it in Stripe or GitHub, and checks that a test request arrives.
-- **Skill `debug-webhooks`:** finds a delivery that failed or looked wrong, opens it in full, searches payloads, compares a good and a bad delivery, and offers to replay one to a URL you confirm.
+Ask Claude to create a private HookKeep endpoint. In Stripe, add the endpoint as a second destination for the invoice events you want to compare. Keep your application’s existing destination in place. HookKeep saves the requests it receives from then on, even when you close Claude.
 
-## What it sends and where
+## Compare two months
 
-Only to HookKeep, through the MCP tools you approve: tool calls go to `mcp.hookkeep.com`. Replay sends a stored request to a public URL you name, and only when you ask. Credential headers are redacted in results and left out of replays unless you explicitly ask otherwise. HookKeep encrypts captured bodies and headers at rest and deletes them when the history period ends or the endpoint is deleted.
+With 60 days of history, try this question once both renewals are in your inbox.
 
-## Install
+> Find the paid invoices for this customer from 35 days ago and five days ago. Compare the two webhook payloads field by field. Show me the invoice IDs, amounts paid and billing periods. Leave both requests untouched.
 
-```
-/plugin install hookkeep --marketplace hookkeep/webhook-mcp-server
-```
+Check the corresponding entries in your application logs. If you need to reproduce a parsing issue, ask Claude to replay a saved request to a public test destination you control. Check for duplicate effects first. Use a fresh Stripe delivery to test signature verification.
 
-Then run `/mcp`, choose **hookkeep** and sign in.
+## Account limits
 
-- Docs: https://hookkeep.com/docs
-- **Pricing.** Start free without a card for 1 permanent endpoint, 1,000 captures a month and 7 days of history. The paid plan is $29 a month for 5 endpoints, 50,000 captures a month, 2 GB stored, 60 days of history and hosted replay. There is no trial. You’re charged when you subscribe and monthly until you cancel from Billing. Local replay with the CLI works with free captures too. [See pricing](https://hookkeep.com/pricing).
-- Privacy: https://hookkeep.com/privacy
-- Support: hello@hookkeep.com
+Start free without a card. You get one permanent endpoint, 1,000 captures a month, 100 MB of storage and seven days of history. Local replay is available through the HookKeep CLI.
+
+The paid plan costs $29 a month for five endpoints, 50,000 captures a month, 2 GB of storage, 60 days of history for new captures and hosted replay. Billing starts when you subscribe and continues monthly until you cancel from Billing. Both plans allow up to 1 MB per request body.
+
+## What Claude can access
+
+Sign in to HookKeep in your browser and choose the permissions to grant. The capture skill helps you set up and test an endpoint. The debugging skill searches, opens and compares requests. You choose whether to replay a request and where to send it.
+
+HookKeep encrypts headers and bodies at rest. Common credential headers are hidden from results and left out of replays by default. Request bodies can contain sensitive data. Deleting an endpoint erases its history.
