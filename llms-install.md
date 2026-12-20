@@ -4,7 +4,13 @@ HookKeep is a hosted MCP server. There is nothing to clone, build or run locally
 
 ## 1. Add the server
 
-Add this entry to the MCP settings file (in Cline: MCP Servers, then Remote Servers, or `cline_mcp_settings.json`):
+In Cline, run this command in a terminal:
+
+```bash
+cline mcp add hookkeep https://mcp.hookkeep.com/mcp --transport streamableHttp --yes
+```
+
+Or add this entry to the MCP settings file (in the Cline extension: MCP Servers, then Remote Servers, or edit `cline_mcp_settings.json`):
 
 ```json
 {
@@ -17,9 +23,11 @@ Add this entry to the MCP settings file (in Cline: MCP Servers, then Remote Serv
 }
 ```
 
+Other clients that support remote MCP servers use the same URL: `https://mcp.hookkeep.com/mcp` (Streamable HTTP).
+
 ## 2. Sign in
 
-The server uses OAuth 2.1 with PKCE. When the client first connects it opens a browser window at `https://app.hookkeep.com`. Sign in or create a free account (no card), then approve access. The client stores the token; nothing needs to be pasted into the settings file.
+The server uses OAuth 2.1 with PKCE. When the client first connects it asks you to authorize the server and opens a browser window at `https://app.hookkeep.com`. Sign in or create a free account (no card), then allow the connection. The client stores the token; nothing needs to be pasted into the settings file.
 
 ## 3. Check it works
 
