@@ -1,0 +1,16 @@
+{
+  "name": "hookkeep",
+  "version": "0.1.3",
+  "description": "Capture, search, compare and replay webhooks from Stripe, GitHub or any sender through the hosted HookKeep MCP server. Permanent endpoints and searchable history.",
+  "author": {
+    "name": "HookKeep",
+    "email": "hello@hookkeep.com"
+  },
+  "homepage": "https://hookkeep.com/docs",
+  "repository": "https://github.com/hookkeep/webhook-mcp-server",
+  "license": "MIT",
+  "logo": "logo-400.png",
+  "keywords": ["hookkeep", "webhooks", "stripe", "github", "webhook-testing", "debugging", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}

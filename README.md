@@ -16,7 +16,7 @@ Nothing to install. Endpoint addresses (`https://in.hookkeep.com/<token>`) are p
 - [Try the one-hour webhook tester without an account](https://hookkeep.com/test).
 - **Pricing.** Start free without a card for 1 permanent endpoint, 1,000 captures a month and 7 days of history. The paid plan is $29 a month for 5 endpoints, 50,000 captures a month, 2 GB stored, 60 days of history and hosted replay. There is no trial. You’re charged when you subscribe and monthly until you cancel from Billing. Local replay with the CLI works with free captures too. [See pricing](https://hookkeep.com/pricing).
 
-> The server runs at the URL above, so this repository has no server code to build. It holds client configs and a small script that walks the server's OAuth discovery.
+> The server runs at the URL above, so this repository has no server code to build. It holds the plugin files, client configs and a small script that walks the server's OAuth discovery.
 
 ## What your assistant can do
 
@@ -28,7 +28,7 @@ Nothing to install. Endpoint addresses (`https://in.hookkeep.com/<token>`) are p
 | `get_request` | Method, path, query, headers, body preview and replays. Increase `maxBodyBytes` for a longer preview | "Show me the newest github-deploys request in full." |
 | `search_payloads` | Requests whose path, query, headers or body contain every word | "Find the invoice.payment_failed events from last week." |
 | `compare_requests` | Field-by-field differences between two requests | "Compare the failed and the successful payment webhook and tell me what changed." |
-| `replay_request` | Send a stored request again to a public URL you name | "Replay that request to https://staging.example.com/webhooks." |
+| `replay_request` | Replay a stored request to a public URL you name | "Replay that request to https://staging.example.com/webhooks." |
 | `send_test_request` | Send a test request to one of your own endpoints | "Send a test request to stripe-test." |
 | `export_requests` | Newline-delimited JSON of captured requests | "Export everything stripe-test received." |
 | `delete_endpoint` | Delete an endpoint and every request it captured | "Delete the old-test endpoint." |
@@ -141,9 +141,26 @@ Add [`configs/vscode.json`](configs/vscode.json) to `.vscode/mcp.json`:
 }
 ```
 
+### Plugin for Kiro, Gemini CLI, Grok Build, Cursor and Hermes
+
+This repository is also a plugin in the open [Agent Plugins](https://agent-plugins.org) format: [`plugin.json`](plugin.json), [`mcp.json`](mcp.json) and [`skills/`](skills/). It adds the HookKeep server and the `capture-webhooks` and `debug-webhooks` skills.
+
+- **Kiro:** Powers panel → Add Custom Power → Import power from GitHub, then paste `https://github.com/hookkeep/webhook-mcp-server`.
+- **Gemini CLI:** `gemini extensions install https://github.com/hookkeep/webhook-mcp-server`, then `/mcp auth hookkeep`.
+- **Hermes:** `hermes plugins install hookkeep/webhook-mcp-server`, then `hermes mcp login hookkeep`. Hermes asks before each write-capable tool call.
+- **Skills only:** `npx skills add hookkeep/webhook-mcp-server`. The skills need the HookKeep server connected as well.
+
 ### Other MCP clients
 
 Any client that supports remote Streamable HTTP servers with OAuth works. [`examples/oauth-discovery.sh`](examples/oauth-discovery.sh) prints the protected-resource and authorization-server metadata the client reads to sign in.
+
+## What the plugin contacts and stores
+
+- It is configuration and Markdown only: no scripts run on install, no hooks, no telemetry.
+- Every tool call goes to one address, `https://mcp.hookkeep.com/mcp`, and acts on your own HookKeep account. The tools are served by that server.
+- Sign-in is OAuth in your browser. Your client stores the token; the plugin holds no key and reads no environment variables.
+- `replay_request` sends a stored request to a public URL you name. `delete_endpoint` erases an endpoint and its history. Neither can be undone.
+- Requests sent to your endpoints are stored by HookKeep, encrypted at rest, for the history period of your plan.
 
 ## Limits
 
