@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "hookkeep",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Webhook testing and debugging for Stripe, GitHub, Shopify or any sender. Get a permanent webhook URL, test Stripe webhooks and inspect every request. Includes webhook logs, webhook history and webhook replay to localhost, with no tunnel. The free account keeps seven days of history.",
   "author": {
     "name": "HookKeep",
