@@ -11,10 +11,10 @@
 Nothing to install. Endpoint addresses (`https://in.hookkeep.com/<token>`) are permanent, so you paste them into a provider once.
 
 - **Server URL:** `https://mcp.hookkeep.com/mcp` (Streamable HTTP, OAuth 2.1 sign-in)
-- **Website:** https://hookkeep.com
-- **Docs:** https://hookkeep.com/docs
-- [Try the one-hour webhook tester without an account](https://hookkeep.com/test).
-- **Pricing.** Start free without a card for 1 permanent endpoint, 1,000 captures a month and 7 days of history. The paid plan is $29 a month for 5 endpoints, 50,000 captures a month, 2 GB stored, 60 days of history and hosted replay. There is no trial. You’re charged when you subscribe and monthly until you cancel from Billing. Local replay with the CLI works with free captures too. [See pricing](https://hookkeep.com/pricing).
+- **Website:** [hookkeep.com](https://hookkeep.com/?ref=github)
+- **Docs:** [hookkeep.com/docs](https://hookkeep.com/docs?ref=github)
+- [Try the one-hour webhook tester without an account](https://hookkeep.com/test?ref=github).
+- **Pricing.** Start free without a card for 1 permanent endpoint, 1,000 captures a month and 7 days of history. The paid plan is $29 a month for 5 endpoints, 50,000 captures a month, 2 GB stored, 60 days of history and hosted replay. There is no trial. You’re charged when you subscribe and monthly until you cancel from Billing. Local replay with the CLI works with free captures too. [See pricing](https://hookkeep.com/pricing?ref=github).
 
 > The server runs at the URL above, so this repository has no server code to build. It holds the plugin files, client configs and a small script that walks the server's OAuth discovery.
 
@@ -60,7 +60,7 @@ The paid plan allows 30 hosted replays an hour per account, 50,000 captured requ
 
 ## Connect
 
-1. Create an account at https://hookkeep.com.
+1. Create an account at [hookkeep.com](https://hookkeep.com/?ref=github).
 2. Add the server to your client with one of the guides below.
 3. Sign in in the browser and approve access. Your assistant never sees a password or key.
 4. Ask: "Is HookKeep ready to use?"
