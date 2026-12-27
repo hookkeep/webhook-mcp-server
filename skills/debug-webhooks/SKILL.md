@@ -1,13 +1,13 @@
 ---
 name: debug-webhooks
-description: Debug a webhook that already arrived, using HookKeep's captured history. Use when the user says a Stripe, GitHub, Shopify or other webhook failed, was missing, had a bad signature, or behaved differently from an earlier one, or asks what a provider actually sent.
+description: Webhook debugger. Use when a Stripe webhook, GitHub webhook or Shopify webhook failed, went missing or has a bad webhook signature, or to inspect webhook payloads, search webhook logs, compare Stripe Billing renewals or replay webhooks such as invoice.payment_failed.
 ---
 
 # Debug a webhook from its captured history
 
 HookKeep keeps every request sent to the user's endpoints, searchable for 60 days on the paid plan and 7 days on the free one. Work from what was actually received instead of guessing from provider docs.
 
-1. Call `list_endpoints` to find the endpoint the provider sends to. If there is none, use the capture-webhooks skill first.
+1. Call `list_endpoints` to find the endpoint the provider sends to. If there is none, or it has captured nothing, use the capture-webhooks skill first: HookKeep cannot recover webhooks sent before the endpoint existed.
 2. Call `list_requests` for that endpoint, newest first. Narrow by time, method, text, or signature status (`invalid` finds deliveries whose signature check failed).
 3. Open the suspect delivery with `get_request` and read its method, path, query, headers and body. Credential headers come back as `[redacted]`; only pass `revealSecrets: true` if the user explicitly asks to see them.
 4. To find a specific event, call `search_payloads` with words from the body, for example `invoice.payment_failed` or a customer or order id.

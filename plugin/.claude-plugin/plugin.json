@@ -1,14 +1,14 @@
 {
   "name": "hookkeep",
   "displayName": "HookKeep",
-  "version": "0.1.3",
-  "description": "Compare Stripe Billing webhooks across renewals. Search by invoice ID and see what changed field by field. Keep seven days of history free or 60 days and hosted replay on the paid plan.",
+  "version": "0.1.4",
+  "description": "Webhook testing and debugging for Stripe, GitHub, Shopify or any sender. Get a permanent webhook URL, test Stripe webhooks, inspect every request, search webhook history and replay a captured webhook to localhost with no tunnel. The free account keeps seven days of history.",
   "author": {
     "name": "HookKeep",
     "email": "hello@hookkeep.com",
     "url": "https://hookkeep.com"
   },
-  "homepage": "https://hookkeep.com/docs",
+  "homepage": "https://hookkeep.com/docs?ref=claude-plugin",
   "repository": "https://github.com/hookkeep/webhook-mcp-server",
   "license": "MIT",
   "keywords": [
