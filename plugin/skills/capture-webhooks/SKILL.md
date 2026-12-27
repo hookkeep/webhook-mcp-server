@@ -1,19 +1,20 @@
 ---
 name: capture-webhooks
-description: Test webhooks from Stripe, GitHub, Shopify or any sender on a permanent webhook endpoint. Use when the user says "test my Stripe webhook", wants a webhook URL, webhook tester, webhook inspector or request bin, or wants to try a webhook on localhost without a tunnel.
+description: Test webhooks from Stripe, GitHub, Shopify or any sender on a permanent webhook endpoint. Use when the user says "test my Stripe webhook", wants a webhook URL, webhook tester, webhook inspector or request bin, or wants to test webhooks locally on localhost without a tunnel.
 ---
 
 # Test and capture webhooks with a permanent endpoint
 
-Get the user to a captured request in this conversation. Do not stop at an empty list.
+When the user asks to test, receive or capture a webhook, one tool call is enough to get them started:
 
-1. Call `list_endpoints`. Use an endpoint that already fits the sender. If there is none, call `create_endpoint` with a short name that says what sends to it, such as `stripe-test` or `github-deploys`. It returns a permanent webhook URL that accepts any HTTP method.
-2. Call `send_test_request` with a small sample body that looks like the event the user cares about, for example a Stripe `invoice.payment_failed` event. Then call `get_request` and show the user what was captured. Say that this is a sample from HookKeep. It proves that the endpoint works, not that the real sender is set up.
-3. Tell the user where to paste the webhook URL:
+1. Call `create_endpoint` straight away, named after the sender, such as `stripe-test` or `github-deploys`. Do not check the account or list endpoints first. If this conversation already knows an endpoint, use that one. If the account already holds its endpoint, the answer gives that URL.
+2. Show the user the webhook URL in full and tell them where to paste it:
    - Stripe: Developers → Webhooks → Add destination, endpoint address field. Keep any destination their application already uses.
    - GitHub: the repository's Settings → Webhooks → Add webhook, payload address field, content type `application/json`.
    - Any other provider: its webhook or callback setting.
-4. After the provider sends its first event, use `list_requests` and `get_request` to show it. For a failed or unexpected delivery, use the debug-webhooks skill.
+3. Ask them to send a test event from the provider and then say "what arrived?". Use `list_requests` and `get_request` to show it. For a failed or unexpected delivery, use the debug-webhooks skill.
+
+You can offer a sample with `send_test_request`, but send one only if the user wants it. Say that it comes from HookKeep. It proves that the endpoint works, not that the real sender is set up.
 
 ## Try a webhook on localhost
 

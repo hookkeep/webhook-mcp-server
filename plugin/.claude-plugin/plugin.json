@@ -2,7 +2,7 @@
   "name": "hookkeep",
   "displayName": "HookKeep",
   "version": "0.1.4",
-  "description": "Webhook testing and debugging for Stripe, GitHub, Shopify or any sender. Get a permanent webhook URL, test Stripe webhooks, inspect every request, search webhook history and replay a captured webhook to localhost with no tunnel. The free account keeps seven days of history.",
+  "description": "Webhook testing and debugging for Stripe, GitHub, Shopify or any sender. Get a permanent webhook URL, test Stripe webhooks and inspect every request. Includes webhook logs, webhook history and webhook replay to localhost, with no tunnel. The free account keeps seven days of history.",
   "author": {
     "name": "HookKeep",
     "email": "hello@hookkeep.com",
