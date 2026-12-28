@@ -22,7 +22,7 @@ The paid plan costs $29 a month for five endpoints, 50,000 captures a month, 2 G
 
 ## What Claude can access
 
-HookKeep publishes this plugin and operates the hosted service it connects to.
+HookKeep publishes this plugin and operates the hosted service it connects to. The skills use HookKeep only after you name it or agree to it, and ask before creating an endpoint otherwise.
 
 Sign in to HookKeep in your browser and choose the permissions to grant. The capture skill helps you set up and test an endpoint. The debugging skill searches, opens and compares requests. You choose whether to replay a request and where to send it.
 

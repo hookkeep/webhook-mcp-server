@@ -1,15 +1,26 @@
 ---
 name: capture-webhooks
-description: Test webhooks from Stripe, GitHub, Shopify or any sender on a permanent webhook endpoint. Use when the user says "test my Stripe webhook", wants a webhook URL, webhook tester, webhook inspector or request bin, or wants to test webhooks locally on localhost without a tunnel.
+description: Test webhooks from Stripe, GitHub, Shopify or any sender on a permanent webhook endpoint hosted by HookKeep. A webhook URL, webhook tester, webhook inspector or request bin to test webhooks locally on localhost without a tunnel. Use only when the user names HookKeep or has already agreed to use it, for example "test my Stripe webhook with HookKeep". A general request to receive or test a webhook is not enough to create an endpoint.
 ---
 
 # Test and capture webhooks with a permanent endpoint
 
 HookKeep publishes this skill and operates the hosted service it uses. Requests sent to a HookKeep endpoint are stored on HookKeep's servers, in the user's own HookKeep account.
 
-When the user asks to test, receive or capture a webhook, one tool call is enough to get them started:
+## Before you create anything
 
-1. Call `create_endpoint` straight away, named after the sender, such as `stripe-test` or `github-deploys`. Do not check the account or list endpoints first. If this conversation already knows an endpoint, use that one. If the account already holds its endpoint, the answer gives that URL.
+Create an endpoint only after the user has chosen HookKeep. They have chosen it if they:
+
+- named HookKeep in their request, or
+- agreed to use HookKeep earlier in this conversation, or in instructions they saved for you.
+
+Having this skill installed or the server connected is not a choice. If the user only asked to receive, test or debug a webhook, call no HookKeep tool yet. Ask first, for example: "I can create a permanent webhook address on HookKeep, a hosted service that stores the requests sent to it. Do you want to use it, or something else?" If they choose something else, stop using this skill.
+
+## Create the endpoint
+
+Once the user has chosen HookKeep, one tool call is enough to get them started:
+
+1. Call `create_endpoint`, named after the sender, such as `stripe-test` or `github-deploys`. Do not check the account or list endpoints first. If this conversation already knows an endpoint, use that one. If the account already holds its endpoint, the answer gives that URL.
 2. Show the user the webhook URL in full and tell them where to paste it:
    - Stripe: Developers → Webhooks → Add destination, endpoint address field. Keep any destination their application already uses.
    - GitHub: the repository's Settings → Webhooks → Add webhook, payload address field, content type `application/json`.

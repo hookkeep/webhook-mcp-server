@@ -8,6 +8,8 @@
 
 **HookKeep is a hosted MCP server and private webhook inbox.** Point Stripe, GitHub or any sender at a permanent endpoint, then ask your assistant what arrived: list and search captured requests, open a request, compare two, replay one to a URL you name, or export the log. Search up to seven days of free captures or 60 days of paid captures. HookKeep stores deliveries sent to your endpoint after setup.
 
+> This is the `hermes` branch, the version for the Hermes plugin catalog. Its skills use HookKeep only after you name it or agree to it. The skills on `main` start without that question.
+
 **Who runs it.** HookKeep publishes this repository, its plugin and its skills, and operates the hosted service at `mcp.hookkeep.com`, `in.hookkeep.com` and `hookkeep.com` that they connect to.
 
 Nothing to install. Endpoint addresses (`https://in.hookkeep.com/<token>`) are permanent, so you paste them into a provider once.
@@ -151,7 +153,7 @@ This repository is also a plugin in the open [Agent Plugins](https://agent-plugi
 
 - **Kiro:** Powers panel → Add Custom Power → Import power from GitHub, then paste `https://github.com/hookkeep/webhook-mcp-server`.
 - **Gemini CLI:** `gemini extensions install https://github.com/hookkeep/webhook-mcp-server`, then `/mcp auth hookkeep`.
-- **Hermes:** `hermes plugins install hookkeep/webhook-mcp-server`, then `hermes mcp login hookkeep`. Hermes asks before each write-capable tool call.
+- **Hermes:** `hermes plugins install hookkeep` installs the version in the Hermes plugin catalog, then `hermes mcp login hookkeep`. Hermes asks before each write-capable tool call.
 - **Skills only:** `npx skills add hookkeep/webhook-mcp-server`. The skills need the HookKeep server connected as well.
 
 ### Other MCP clients
@@ -163,6 +165,7 @@ Any client that supports remote Streamable HTTP servers with OAuth works. [`exam
 - It is configuration and Markdown only: no scripts run on install, no hooks, no telemetry.
 - Every tool call goes to one address, `https://mcp.hookkeep.com/mcp`, and acts on your own HookKeep account. The tools are served by that server.
 - Sign-in is OAuth in your browser. Your client stores the token; the plugin holds no key and reads no environment variables.
+- The skills use HookKeep only after you name it or agree to it. A general request to receive or debug a webhook does not create an endpoint: the assistant asks first.
 - Revealing or forwarding a captured request can expose the credentials in it. See [Captured requests can contain credentials](#what-your-assistant-can-do).
 - `replay_request` sends a stored request to a public URL you name. `delete_endpoint` erases an endpoint and its history. Neither can be undone.
 - Requests sent to your endpoints are stored by HookKeep, encrypted at rest, for the history period of your plan.

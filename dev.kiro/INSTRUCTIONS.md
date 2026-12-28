@@ -11,7 +11,7 @@ This power gives Kiro a permanent webhook inbox. Point Stripe, GitHub or any oth
 
 ## Where to start
 
-HookKeep publishes this power and operates the hosted service it uses.
+HookKeep publishes this power and operates the hosted service it uses. Use it only after the developer names HookKeep or agrees to use it. If they only asked to receive or debug a webhook, ask before creating an endpoint.
 
 - To receive webhooks, use the `capture-webhooks` skill.
 - To find out why a webhook failed or changed, use the `debug-webhooks` skill.
