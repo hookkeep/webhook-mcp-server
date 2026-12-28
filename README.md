@@ -8,6 +8,8 @@
 
 **HookKeep is a hosted MCP server and private webhook inbox.** Point Stripe, GitHub or any sender at a permanent endpoint, then ask your assistant what arrived: list and search captured requests, open a request, compare two, replay one to a URL you name, or export the log. Search up to seven days of free captures or 60 days of paid captures. HookKeep stores deliveries sent to your endpoint after setup.
 
+**Who runs it.** HookKeep publishes this repository, its plugin and its skills, and operates the hosted service at `mcp.hookkeep.com`, `in.hookkeep.com` and `hookkeep.com` that they connect to.
+
 Nothing to install. Endpoint addresses (`https://in.hookkeep.com/<token>`) are permanent, so you paste them into a provider once.
 
 - **Server URL:** `https://mcp.hookkeep.com/mcp` (Streamable HTTP, OAuth 2.1 sign-in)
@@ -34,7 +36,9 @@ Nothing to install. Endpoint addresses (`https://in.hookkeep.com/<token>`) are p
 | `delete_endpoint` | Delete an endpoint and every request it captured | "Delete the old-test endpoint." |
 | `get_account_status` | Whether the account is ready, with a link if not | "Is HookKeep ready to use?" |
 
-Captured payloads often contain credentials, so tool results redact `Authorization`, cookie and common secret headers unless you ask to reveal them. Bodies and headers are encrypted at rest. Replay goes only to public addresses, leaves credential headers out unless you ask, and is capped at 30 an hour.
+Bodies and headers are encrypted at rest. Replay goes only to public addresses and is capped at 30 an hour.
+
+**Captured requests can contain credentials.** Tool results hide headers and query values with credential-like names, such as `Authorization`, cookies and API keys. They do not hide anything in request bodies or paths. Opening, searching, comparing or exporting requests can put those secrets in your conversation, where your model provider receives them. Asking to reveal credentials (`revealSecrets`) shows the hidden values too. A replay sends the captured body to the address you name; asking to forward credentials (`forwardSecrets`) also sends the credential headers. Do either only when you trust where they go, and rotate any credential that ends up in the wrong place.
 
 ## Tool reference
 
@@ -159,6 +163,7 @@ Any client that supports remote Streamable HTTP servers with OAuth works. [`exam
 - It is configuration and Markdown only: no scripts run on install, no hooks, no telemetry.
 - Every tool call goes to one address, `https://mcp.hookkeep.com/mcp`, and acts on your own HookKeep account. The tools are served by that server.
 - Sign-in is OAuth in your browser. Your client stores the token; the plugin holds no key and reads no environment variables.
+- Revealing or forwarding a captured request can expose the credentials in it. See [Captured requests can contain credentials](#what-your-assistant-can-do).
 - `replay_request` sends a stored request to a public URL you name. `delete_endpoint` erases an endpoint and its history. Neither can be undone.
 - Requests sent to your endpoints are stored by HookKeep, encrypted at rest, for the history period of your plan.
 

@@ -5,6 +5,8 @@ description: Test webhooks from Stripe, GitHub, Shopify or any sender on a perma
 
 # Test and capture webhooks with a permanent endpoint
 
+HookKeep publishes this skill and operates the hosted service it uses. Requests sent to a HookKeep endpoint are stored on HookKeep's servers, in the user's own HookKeep account.
+
 When the user asks to test, receive or capture a webhook, one tool call is enough to get them started:
 
 1. Call `create_endpoint` straight away, named after the sender, such as `stripe-test` or `github-deploys`. Do not check the account or list endpoints first. If this conversation already knows an endpoint, use that one. If the account already holds its endpoint, the answer gives that URL.
@@ -26,5 +28,13 @@ npx hookkeep replay <request-id> --to http://localhost:3000/webhooks
 ```
 
 A replay keeps the original signature and its timestamp. Stripe's libraries refuse a signature older than five minutes by default, so test signature checks with a fresh delivery.
+
+## Credentials in captured requests
+
+A captured request can contain credentials.
+
+- Headers and query values with credential-like names, such as `Authorization` or `token`, come back as `[redacted]`. Request bodies and paths are never redacted, so opening, searching, comparing or exporting requests can put a secret from them into this conversation and send it to the model provider.
+- `revealSecrets: true` shows the redacted values too. Use it only if the user explicitly asks to see them, and first tell them that it exposes working credentials here.
+- A replay sends the captured body to the address the user names, with any secret in it. `forwardSecrets: true`, or `--forward-secrets` in the terminal, also sends the credential headers. Use it only if the user explicitly asks and trusts that address.
 
 The webhook URL is a secret: anyone who has it can send to it. Do not post it publicly. Deleting an endpoint with `delete_endpoint` erases every request it captured, so confirm with the user before calling it.

@@ -22,6 +22,8 @@ The paid plan costs $29 a month for five endpoints, 50,000 captures a month, 2 G
 
 ## What Claude can access
 
+HookKeep publishes this plugin and operates the hosted service it connects to.
+
 Sign in to HookKeep in your browser and choose the permissions to grant. The capture skill helps you set up and test an endpoint. The debugging skill searches, opens and compares requests. You choose whether to replay a request and where to send it.
 
-HookKeep encrypts headers and bodies at rest. Common credential headers are hidden from results and left out of replays by default. Request bodies can contain sensitive data. Deleting an endpoint erases its history.
+HookKeep encrypts headers and bodies at rest. Common credential headers are hidden from results and left out of replays by default. Request bodies and paths are not hidden and can contain credentials. Revealing a captured request can expose them in your conversation, and replaying one sends its body to the address you name. Deleting an endpoint erases its history.
